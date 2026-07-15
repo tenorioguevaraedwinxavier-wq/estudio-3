@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>¿Qué es la fe? | 📌 Devocional Teológico</title>
+  <!-- Fuentes profesionales: Inter + Orbitron para títulos neón -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Orbitron:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 para iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #000000;
+      font-family: 'Inter', sans-serif;
+      color: #d9d9d9;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* Fondo dinámico negro con grises neón sutiles */
+    .bg-layer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 30% 20%, #1a1a1a 0%, #000000 85%);
+      z-index: -2;
+    }
+
+    .bg-grid {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Contenedor principal */
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header ultra profesional neón blanco y negro */
+    .hero {
+      text-align: center;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    .badge-icon {
+      font-size: 4.5rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.8rem;
+      filter: drop-shadow(0 0 30px rgba(255,255,255,0.8)) drop-shadow(0 0 12px #cccccc);
+    }
+
+    .badge-icon i, .badge-icon span {
+      background: linear-gradient(135deg, #ffffff, #aaaaaa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 25px #ffffff;
+    }
+
+    .topic-tag {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 3px;
+      color: #aaaaaa;
+      text-shadow: 0 0 15px #ffffff;
+      margin-bottom: 0.8rem;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 800;
+      font-size: 3rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #ffffff 0%, #888888 80%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 35px rgba(255,255,255,0.7));
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+
+    .sub-headline {
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: #cccccc;
+      max-width: 750px;
+      margin: 0 auto 2rem;
+      border-left: 5px solid #ffffff;
+      padding-left: 1.8rem;
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(6px);
+      border-radius: 0 10px 10px 0;
+      font-style: italic;
+      text-shadow: 0 0 10px rgba(255,255,255,0.3);
+    }
+
+    .scripture-highlight {
+      background: rgba(15, 15, 15, 0.9);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 20px;
+      padding: 1.8rem 2.2rem;
+      margin: 2rem 0;
+      font-weight: 500;
+      color: #e6e6e6;
+      box-shadow: 0 0 40px rgba(255, 255, 255, 0.15);
+      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .scripture-highlight i {
+      font-size: 2.5rem;
+      color: #ffffff;
+      text-shadow: 0 0 20px #ffffff;
+    }
+
+    /* Tarjetas neón blanco y negro */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin: 2.5rem 0;
+    }
+
+    .card {
+      background: rgba(10, 10, 10, 0.85);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 28px;
+      padding: 2rem 1.8rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 12px 28px -10px rgba(0,0,0,0.9);
+    }
+
+    .card:hover {
+      border-color: #ffffff;
+      box-shadow: 0 0 45px rgba(255, 255, 255, 0.4);
+      transform: translateY(-6px);
+    }
+
+    .card h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: #e0e0e0;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      border-bottom: 2px dashed #aaaaaa;
+      padding-bottom: 0.7rem;
+      text-shadow: 0 0 10px rgba(255,255,255,0.5);
+    }
+
+    .verse {
+      font-weight: 600;
+      color: #cccccc;
+      margin: 1rem 0 0.5rem;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      text-shadow: 0 0 8px rgba(255,255,255,0.3);
+    }
+
+    .neon-list {
+      list-style: none;
+      margin-top: 1rem;
+    }
+
+    .neon-list li {
+      padding: 0.7rem 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      color: #d0d0d0;
+    }
+
+    .neon-list li i {
+      color: #ffffff;
+      font-size: 1.2rem;
+      margin-top: 0.2rem;
+      text-shadow: 0 0 12px #ffffff;
+    }
+
+    .info-box {
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 7px solid #cccccc;
+      padding: 2rem;
+      border-radius: 14px;
+      margin: 2.5rem 0;
+      backdrop-filter: blur(10px);
+      color: #d4d4d4;
+    }
+
+    .info-box h2 {
+      color: #ffffff;
+      font-family: 'Orbitron', sans-serif;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 0 15px rgba(255,255,255,0.6);
+    }
+
+    .highlight-section {
+      background: #050505;
+      border: 1px solid #ffffff;
+      border-radius: 30px;
+      padding: 2rem;
+      margin: 2.5rem 0;
+      box-shadow: 0 0 30px rgba(255,255,255,0.1);
+    }
+
+    .highlight-section h2 {
+      color: #ffffff;
+      font-family: 'Orbitron', sans-serif;
+      text-shadow: 0 0 15px rgba(255,255,255,0.5);
+    }
+
+    .reflection-box {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 24px;
+      padding: 2rem;
+      border: 1px solid #888888;
+      margin: 2rem 0;
+    }
+
+    .reflection-box h2 {
+      color: #ffffff;
+      font-family: 'Orbitron', sans-serif;
+      text-shadow: 0 0 12px rgba(255,255,255,0.5);
+    }
+
+    .prayer-item {
+      background: #0a0a0a;
+      border-radius: 30px;
+      padding: 1rem 1.8rem;
+      margin: 0.8rem 0;
+      border: 1px solid #aaaaaa;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: #cccccc;
+      font-weight: 500;
+    }
+
+    .prayer-item i {
+      color: #ffffff;
+      font-size: 1.3rem;
+      text-shadow: 0 0 10px #ffffff;
+    }
+
+    .signature {
+      margin-top: 4rem;
+      text-align: right;
+      font-weight: 500;
+      border-top: 2px solid #ffffff;
+      padding-top: 2rem;
+      color: #cccccc;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.4rem;
+    }
+
+    .signature strong {
+      color: #ffffff;
+      font-size: 1.5rem;
+      font-family: 'Orbitron', sans-serif;
+      text-shadow: 0 0 15px rgba(255,255,255,0.7);
+    }
+
+    .inline-icon {
+      color: #ffffff;
+      margin: 0 0.3rem;
+      text-shadow: 0 0 8px #ffffff;
+    }
+
+    strong {
+      color: #f0f0f0;
+    }
+
+    @media (max-width: 650px) {
+      h1 {
+        font-size: 2rem;
+      }
+      .container {
+        padding: 1.5rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-layer"></div>
+  <div class="bg-grid"></div>
+
+  <div class="container">
+    <!-- Hero -->
+    <div class="hero">
+      <div class="badge-icon">
+        <i class="fas fa-cross"></i>
+        <span>📌</span>
+      </div>
+      <div class="topic-tag">TEMA</div>
+      <h1>¿Qué es la fe?</h1>
+      <div class="sub-headline">
+        La fe no es confiar en nuestra fuerza, sino descansar en Cristo, quien nos sostiene por su gracia.
+      </div>
+      <div class="scripture-highlight">
+        <i class="fas fa-bible"></i>
+        <span>"Por quien también tenemos entrada por la fe a esta gracia en la cual estamos firmes, y nos gloriamos en la esperanza de la gloria de Dios."<br><strong style="color:#ffffff;">— Romanos 5:2</strong></span>
+      </div>
+    </div>
+
+    <!-- Introducción -->
+    <p style="font-size: 1.2rem; margin-bottom: 2rem; color: #d0d0d0;">
+      En una cultura que suele presentar la fe como una fuerza interior o un pensamiento positivo, la Biblia ofrece una perspectiva muy distinta. La fe no es un poder que nace del ser humano, sino la respuesta del corazón a la gracia de Dios. No es la cantidad de fe lo que salva, sino el objeto de nuestra fe: <strong>Jesucristo</strong>.
+    </p>
+
+    <!-- Contexto histórico y literario -->
+    <div class="card-grid">
+      <div class="card">
+        <h3><i class="fas fa-scroll"></i> 📜 Contexto histórico</h3>
+        <p>Pablo escribe la carta a los Romanos a una iglesia formada por creyentes judíos y gentiles. Después de demostrar que todos han pecado (Romanos 1–3) y que somos justificados únicamente por la fe (Romanos 3–4), en el capítulo 5 explica las bendiciones que resultan de esa justificación.</p>
+        <p style="margin-top:0.8rem;">Romanos 5:2 declara que, por medio de Cristo, tenemos acceso a la gracia mediante la fe, y permanecemos firmes en esa gracia. La fe no abre una puerta que nosotros construimos; Cristo abrió esa puerta con su muerte y resurrección.</p>
+      </div>
+      <div class="card">
+        <h3><i class="fas fa-book-open"></i> 📖 Contexto literario</h3>
+        <p>Romanos 5 inicia describiendo los frutos de la justificación:</p>
+        <ul class="neon-list">
+          <li><i class="fas fa-dove"></i> Paz para con Dios (v.1).</li>
+          <li><i class="fas fa-door-open"></i> Acceso permanente a la gracia (v.2).</li>
+          <li><i class="fas fa-star"></i> Esperanza de la gloria de Dios (v.2).</li>
+          <li><i class="fas fa-heart"></i> Gozo aun en medio de las tribulaciones (vv.3–5).</li>
+          <li><i class="fas fa-fire"></i> El amor de Dios derramado por el Espíritu Santo (v.5).</li>
+        </ul>
+        <p style="margin-top:0.8rem;">La fe no aparece aislada; está unida a la gracia, la esperanza y la obra del Espíritu Santo.</p>
+      </div>
+    </div>
+
+    <!-- ¿Qué es la fe? -->
+    <div class="highlight-section">
+      <h2 style="display:flex; align-items:center; gap:0.8rem;"><i class="fas fa-cross"></i> ✝️ ¿Qué es la fe?</h2>
+      <p style="font-size:1.2rem; margin:1.2rem 0;">La fe bíblica es <strong>confiar plenamente en la persona y la obra de Jesucristo.</strong></p>
+      <div style="display:flex; flex-wrap:wrap; gap:1rem; margin:1.5rem 0;">
+        <span style="background:#111; border:1px solid #888; padding:0.5rem 1.5rem; border-radius:30px; color:#ccc;">No es optimismo</span>
+        <span style="background:#111; border:1px solid #888; padding:0.5rem 1.5rem; border-radius:30px; color:#ccc;">No es autosugestión</span>
+        <span style="background:#111; border:1px solid #888; padding:0.5rem 1.5rem; border-radius:30px; color:#ccc;">No es creer que todo saldrá bien</span>
+      </div>
+      <p>Es descansar en las promesas de Dios porque Él es fiel.</p>
+      <div class="verse" style="font-size:1rem;">"Es, pues, la fe la certeza de lo que se espera, la convicción de lo que no se ve." — Hebreos 11:1</div>
+      <p style="margin-top:0.5rem;"><strong>La fe mira a Cristo, no a nuestras capacidades.</strong></p>
+    </div>
+
+    <!-- ¿Cómo viene la fe? y La gracia sostiene la fe -->
+    <div class="card-grid">
+      <div class="card">
+        <h3><i class="fas fa-ear-listen"></i> 🛐 ¿Cómo viene la fe?</h3>
+        <p>La fe no nace del corazón humano por iniciativa propia. Dios mismo la produce por medio de su Palabra.</p>
+        <div class="verse">"Así que la fe es por el oír, y el oír, por la palabra de Cristo." — Romanos 10:17</div>
+        <p style="margin-top:0.8rem;">Cada vez que el evangelio es proclamado, el Espíritu Santo obra para despertar la fe en quienes reciben la Palabra con un corazón dispuesto.</p>
+      </div>
+      <div class="card">
+        <h3><i class="fas fa-hand-holding-heart"></i> 🛐 La gracia sostiene la fe</h3>
+        <p>Muchas personas piensan que comienzan la vida cristiana por gracia, pero continúan por sus propias fuerzas. La Biblia enseña lo contrario.</p>
+        <div class="verse">"El que comenzó en vosotros la buena obra, la perfeccionará hasta el día de Jesucristo." — Filipenses 1:6</div>
+        <p style="margin-top:0.8rem;">No permanecemos porque somos fuertes. Permanecemos porque Cristo nos sostiene. <strong>No es tener mucha fe, sino tener a Cristo.</strong></p>
+      </div>
+    </div>
+
+    <!-- No es tener mucha fe -->
+    <div style="background:#0a0a0a; border-radius:24px; padding:2rem; margin:2rem 0; border:1px solid #666;">
+      <p style="font-size:1.1rem; color:#ccc;">Con frecuencia decimos: <em>"Necesito más fe"</em>. Sin embargo, el centro del evangelio no es el tamaño de nuestra fe, sino la grandeza de Aquel en quien creemos.</p>
+      <p style="margin-top:1rem;">Jesús enseñó que una fe tan pequeña como un grano de mostaza puede obrar grandes cosas porque está puesta en un Dios todopoderoso (Mateo 17:20).</p>
+      <div class="verse">"Ya no vivo yo, mas vive Cristo en mí." — Gálatas 2:20</div>
+      <p>La vida cristiana consiste en que Cristo habite y gobierne nuestro corazón por medio de la fe (Efesios 3:17).</p>
+    </div>
+
+    <!-- La fe nos lleva a creer, permanecer y resistir -->
+    <div class="info-box">
+      <h2><i class="fas fa-shield-alt"></i> 🛐 La fe nos lleva a creer, permanecer y resistir</h2>
+      <p style="margin-bottom:1rem;">La fe verdadera produce perseverancia porque permanece unida a Cristo.</p>
+      <div class="prayer-item"><i class="fas fa-pray"></i> Nos lleva a creer cuando no entendemos.</div>
+      <div class="prayer-item"><i class="fas fa-anchor"></i> Nos fortalece para permanecer cuando llegan las pruebas.</div>
+      <div class="prayer-item"><i class="fas fa-fist-raised"></i> Nos ayuda a resistir la tentación y el desánimo.</div>
+      <div class="prayer-item"><i class="fas fa-check-circle"></i> Nos recuerda que Dios cumple sus promesas.</div>
+      <p style="margin-top:1rem;">No porque la fe tenga poder en sí misma, sino porque Cristo sostiene a quienes confían en Él.</p>
+    </div>
+
+    <!-- Cristo: el autor y consumador de la fe -->
+    <div class="highlight-section">
+      <h2 style="display:flex; align-items:center; gap:0.7rem;"><i class="fas fa-crown"></i> 🛐 Cristo: el autor y consumador de la fe</h2>
+      <p style="margin:1rem 0;">Jesús no solo es el objeto de nuestra fe; también es quien la inicia y la perfecciona.</p>
+      <div class="verse" style="font-size:1.1rem;">"Puestos los ojos en Jesús, el autor y consumador de la fe." — Hebreos 12:2</div>
+      <p style="margin-top:1rem;">Toda la vida cristiana consiste en seguir mirando a Cristo. Cuando nuestros ojos dejan de mirar al Señor y se concentran en nuestras fuerzas, aparece el temor. Pero cuando contemplamos a Cristo, encontramos descanso, esperanza y fortaleza.</p>
+    </div>
+
+    <!-- Reflexión -->
+    <div class="reflection-box">
+      <h2 style="display:flex; align-items:center; gap:0.7rem;"><i class="fas fa-leaf"></i> 🌿 Reflexión</h2>
+      <p style="margin:1.2rem 0; font-size:1.1rem;">La fe no es una virtud que podamos fabricar ni una energía espiritual que dependa de nuestro esfuerzo. Es el don de Dios que nos une a Cristo y nos mantiene firmes en su gracia. En los días de gozo y en los momentos de prueba, nuestra esperanza no está en la fortaleza de nuestra fe, sino en la fidelidad del Salvador.</p>
+      <p style="font-weight:600; color:#e0e0e0;">Si hoy te sientes débil, no pongas tu confianza en cuánto puedes creer; vuelve tus ojos a Jesús. Él es quien sostiene tu vida, fortalece tu corazón y te capacita para perseverar hasta el final.</p>
+    </div>
+
+    <!-- Firma Pastor -->
+    <div class="signature">
+      <p>Atte.</p>
+      <p style="font-size:1.3rem;">✍🏿👨🏿‍✈️</p>
+      <strong>Pastor Romel Tenorio M.</strong>
+      <p style="display:flex; align-items:center; gap:0.6rem; font-size:1.2rem; color:#dddddd;">
+        🫶🏿 Líder del Ministerio Cristiano Internacional Policías 🚔 de Jesucristo Rey 🫂👑
+      </p>
+    </div>
+  </div>
+</body>
+</html>
